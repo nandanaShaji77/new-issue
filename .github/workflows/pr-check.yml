@@ -1,12 +1,18 @@
-name: Pr Check
+
+name: PR Check
+
 on:
-pull_request:
-  branches: [develop]
+  pull_request:
+    branches: [develop]
+
 jobs:
- build:
- runs-on: ubuntu-latest
- steps: 
- - uses: actions/checkout@v4
- - run: |
-    echo "Branch: ${{github.ref}}"
-    echo "Actor: ${{github.actor}}"
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Print Branch and Actor
+        run: |
+          echo "Branch: ${{ github.ref }}"
+          echo "Actor: ${{ github.actor }}"
